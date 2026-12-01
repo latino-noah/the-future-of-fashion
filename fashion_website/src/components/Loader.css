@@ -1,0 +1,98 @@
+.loader {
+  --glitch: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  padding: var(--gutter);
+  background: var(--c-black);
+  color: var(--c-white);
+  clip-path: inset(0 0 0 0);
+}
+
+.loader__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--c-grey);
+}
+
+.loader__logo {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  font-size: clamp(5rem, 22vw, 20rem);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 125;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+}
+
+/* Subtiele scanline-glitch: twee verschoven lagen, alleen grijstinten */
+.loader__logo::before,
+.loader__logo::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.loader__logo::before {
+  color: var(--c-silver);
+  animation: glitch-a 2.6s infinite steps(1);
+}
+.loader__logo::after {
+  color: var(--c-silver-dim);
+  animation: glitch-b 3.1s infinite steps(1);
+}
+
+@keyframes glitch-a {
+  0%, 86%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 0 0); }
+  87% { opacity: 0.9; transform: translateX(-0.04em); clip-path: inset(18% 0 62% 0); }
+  89% { opacity: 0.9; transform: translateX(0.03em); clip-path: inset(64% 0 12% 0); }
+  91% { opacity: 0; }
+}
+@keyframes glitch-b {
+  0%, 70%, 100% { opacity: 0; transform: none; }
+  71% { opacity: 0.8; transform: translateX(0.05em); clip-path: inset(40% 0 44% 0); }
+  73% { opacity: 0.8; transform: translateX(-0.02em); clip-path: inset(8% 0 80% 0); }
+  75% { opacity: 0; }
+}
+
+.loader__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+.loader__note {
+  color: var(--c-grey);
+}
+.loader__count {
+  font-family: var(--f-mono);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.loader__track {
+  position: relative;
+  height: 1px;
+  background: var(--c-line);
+}
+.loader__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--c-white);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 640px) {
+  .loader__meta span:nth-child(2) {
+    display: none;
+  }
+}

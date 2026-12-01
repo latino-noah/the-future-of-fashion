@@ -1,0 +1,35 @@
+:root {
+  /* Kleuren — bewust zonder warme accenten */
+  --c-black: #080808;
+  --c-charcoal: #151515;
+  --c-graphite: #222222;
+  --c-grey: #a1a1a1;
+  --c-white: #f1f0ec;
+  --c-silver: #c9ccd1;
+  --c-silver-dim: #6b6f75;
+  --c-line: rgba(241, 240, 236, 0.14);
+  --c-line-dark: rgba(8, 8, 8, 0.14);
+
+  /* Typografie */
+  --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fs-label: 0.6875rem; /* 11px */
+  --fs-small: 0.8125rem;
+  --fs-body: clamp(1rem, 0.35vw + 0.9rem, 1.1875rem);
+  --fs-lead: clamp(1.5rem, 2.6vw, 3rem);
+  --fs-xl: clamp(3.5rem, 9vw, 10rem);
+  --fs-xxl: clamp(5rem, 21vw, 26rem);
+
+  /* Ruimte & raster */
+  --gutter: clamp(1rem, 2.2vw, 2.25rem);
+  --section: clamp(7rem, 16vw, 16rem);
+  --cols: 12;
+
+  /* Beweging */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --header-h: 4.5rem;
+}

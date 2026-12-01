@@ -1,0 +1,125 @@
+.manifesto {
+  position: relative;
+  padding: var(--section) var(--gutter);
+  background: var(--c-black);
+  overflow: hidden;
+}
+
+.manifesto__vertical {
+  position: absolute;
+  top: 30%;
+  right: calc(var(--gutter) * 0.6);
+  writing-mode: vertical-rl;
+  color: var(--c-silver-dim);
+}
+
+.manifesto__head {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  gap: var(--gutter);
+  margin-bottom: clamp(3rem, 7vw, 7rem);
+  color: var(--c-grey);
+}
+.manifesto__head h2 {
+  grid-column: 4 / span 3;
+}
+.manifesto__headrule {
+  grid-column: 7 / -1;
+  height: 1px;
+  background: var(--c-line);
+  transform-origin: left;
+}
+
+.manifesto__text {
+  font-size: clamp(2.1rem, 5.2vw, 6.25rem);
+  font-weight: 500;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-indent: 25%;
+}
+.manifesto__text .serif {
+  font-size: 1.08em;
+  letter-spacing: -0.02em;
+}
+.manifesto__word {
+  display: inline;
+}
+.manifesto__inline {
+  display: inline-block;
+  width: 1.9em;
+  height: 0.78em;
+  margin: 0 0.12em;
+  vertical-align: -0.04em;
+  overflow: hidden;
+  text-indent: 0;
+}
+.manifesto__inline img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-width: 1.9em;
+}
+
+.manifesto__foot {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--gutter);
+  margin-top: clamp(5rem, 10vw, 10rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--c-line);
+}
+.manifesto__note {
+  grid-column: 1 / span 3;
+  color: var(--c-grey);
+}
+.manifesto__body {
+  grid-column: 4 / span 4;
+  max-width: 34rem;
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--c-white);
+}
+.manifesto__body .split-mask {
+  padding-bottom: 0.15em;
+}
+.manifesto__stats {
+  grid-column: 9 / -1;
+  display: grid;
+  gap: 1.5rem;
+}
+.stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.stat dt {
+  color: var(--c-grey);
+}
+.stat__value {
+  font-family: var(--f-mono);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+  .manifesto__head h2 {
+    grid-column: 3 / span 4;
+  }
+  .manifesto__text {
+    text-indent: 12%;
+  }
+  .manifesto__note,
+  .manifesto__body,
+  .manifesto__stats {
+    grid-column: 1 / -1;
+  }
+  .manifesto__vertical {
+    display: none;
+  }
+}
