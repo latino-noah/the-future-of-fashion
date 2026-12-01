@@ -62,8 +62,8 @@ button {
 }
 
 ::selection {
-  background: var(--cobalt);
-  color: var(--paper);
+  background: var(--green);
+  color: var(--pearl);
 }
 
 :focus-visible {
@@ -78,51 +78,52 @@ button {
   font-size: var(--fs-label);
   font-weight: 500;
   font-variation-settings: 'wdth' 100;
-  letter-spacing: -0.005em;
-  line-height: 1.35;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.5;
 }
 
 .serif {
   font-family: var(--f-serif);
   font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-transform: none;
   color: var(--accent);
 }
 
 /* ---------- Kleurthema's per sectie ---------- */
 .theme-light {
-  --bg: var(--glacier);
-  --bg-2: #cdd8df;
-  --fg: var(--navy);
-  --muted: #56607f;
-  --soft: #2c3557;
-  --dim: #8891ad;
-  --line: rgba(11, 15, 36, 0.16);
-  --accent: var(--cobalt);
+  --bg: var(--ivory);
+  --bg-2: #e6dece;
+  --fg: var(--forest);
+  --muted: #5a6658;
+  --soft: #1d3a2c;
+  --dim: #9ca091;
+  --line: rgba(184, 149, 90, 0.4);
+  --accent: var(--green);
   color: var(--fg);
 }
 .theme-paper {
-  --bg: var(--paper);
-  --bg-2: #e6e3dc;
-  --fg: var(--navy);
-  --muted: #5e6580;
-  --soft: #2c3557;
-  --dim: #9096ad;
-  --line: rgba(11, 15, 36, 0.14);
-  --accent: var(--cobalt);
+  --bg: var(--cream);
+  --bg-2: #ddd3be;
+  --fg: var(--forest);
+  --muted: #5f6a5d;
+  --soft: #1d3a2c;
+  --dim: #a2a391;
+  --line: rgba(184, 149, 90, 0.4);
+  --accent: var(--green);
   color: var(--fg);
 }
-.theme-cobalt {
-  --bg: var(--cobalt);
-  --bg-2: var(--cobalt-deep);
-  --fg: var(--paper);
-  --muted: rgba(244, 242, 238, 0.72);
-  --soft: rgba(244, 242, 238, 0.88);
-  --dim: rgba(244, 242, 238, 0.5);
-  --line: rgba(244, 242, 238, 0.3);
-  --accent: var(--paper);
+.theme-green {
+  --bg: var(--green);
+  --bg-2: var(--green-deep);
+  --fg: var(--pearl);
+  --muted: rgba(247, 243, 234, 0.72);
+  --soft: rgba(247, 243, 234, 0.88);
+  --dim: rgba(247, 243, 234, 0.5);
+  --line: rgba(217, 193, 142, 0.4);
+  --accent: var(--gold-light);
   color: var(--fg);
 }
 
@@ -163,9 +164,9 @@ button {
   will-change: transform;
 }
 
-/* Lichte, koele grading zodat foto's en video's als één campagne voelen */
+/* Warme, ingetogen grading zodat foto's en video's als één campagne voelen */
 .media-grade {
-  filter: saturate(0.82) contrast(1.04);
+  filter: saturate(0.8) contrast(1.05) sepia(0.12);
 }
 video.media-grade {
   object-fit: cover;

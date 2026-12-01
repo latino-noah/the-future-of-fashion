@@ -35,3 +35,10 @@
 - Weg: grain, glitch-loader + teller, (01)-nummering, mono-labels (JetBrains Mono), em-dashes in UI, live klok, ping-hotspots, SVG-hoverdistortie, outline-cijfers
 - Serif: Bodoni Moda i.p.v. Instrument Serif
 - Video's (Mixkit) in `public/videos/`: 3 hoofdstukken, reveal, inline in manifesto; spelen alleen in beeld, poster bij reduced-motion
+
+## Update: luxe-uitstraling (groen + goud)
+- Palet "Maison" vervangt het blauwe: forest `#0b1d15`, groen `#006039`, goud `#b8955a`, ivoor/crème (`tokens.css`); thema `theme-green` i.p.v. `theme-cobalt`
+- Koppen in Bodoni Moda 400 (hero, collectie, campagne, slot, logo, menu); labels en knoppen in kapitalen met ruime spatiëring; manifesto in Archivo 300
+- Gouden knop, gouden hotspots, warm 3D-licht; warme grading, collectiefoto's extra gedempt
+- Video's: ijsblauw portret vervangen door danseres in lege hal (`light-hall.mp4`, hfst. I); `dusk.mp4` nu hfst. III (staand frame)
+- Open: collectiefoto's (paarse/rode achtergrond) vervangen door eigen beelden in het palet

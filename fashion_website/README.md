@@ -31,7 +31,7 @@ public/videos/           # campagnevideo's + posters
 - **Kleuren/typografie:** `src/styles/tokens.css`
 
 - **Video's:** `public/videos/` (bron: Mixkit, gratis licentie). Koppelen via `video` + `poster` in `content.js`.
-- **Kleurthema per sectie:** `theme-light`, `theme-paper` of `theme-cobalt` op de sectie, plus `data-nav` zodat de menubalk meekleurt.
+- **Kleurthema per sectie:** `theme-light`, `theme-paper` of `theme-green` op de sectie, plus `data-nav` zodat de menubalk meekleurt.
 
 Beelden en video's krijgen een lichte, koele grading (`.media-grade` in `base.css`).
 

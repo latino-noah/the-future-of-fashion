@@ -54,7 +54,7 @@ export default function Finale() {
   };
 
   return (
-    <footer ref={root} id="contact" className="finale theme-cobalt" data-nav="cobalt">
+    <footer ref={root} id="contact" className="finale theme-green" data-nav="green">
       <Marquee items={['Low Orbit', 'Synthetic Silence', 'SS27', 'Atelier NØX', 'Collection 07', 'Amsterdam']} />
 
       <div className="finale__statement">

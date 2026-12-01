@@ -21,9 +21,9 @@
   gap: 3vw;
   padding-right: 3vw;
   font-size: clamp(2.5rem, 6vw, 6.5rem);
-  font-weight: 700;
-  font-variation-settings: 'wdth' 118;
-  letter-spacing: -0.05em;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -47,9 +47,9 @@
 .finale__text {
   display: grid;
   font-size: clamp(3.5rem, 12.5vw, 15rem);
-  font-weight: 800;
-  font-variation-settings: 'wdth' 120;
-  letter-spacing: -0.065em;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 0.86;
 }
 .finale__line {
@@ -180,8 +180,8 @@
   padding: 0 var(--gutter);
   margin-top: clamp(3rem, 6vw, 6rem);
   font-size: clamp(6rem, 30vw, 36rem);
-  font-weight: 800;
-  font-variation-settings: 'wdth' 125;
+  font-family: var(--f-serif);
+  font-weight: 400;
   letter-spacing: 0;
   line-height: 0.74;
   color: var(--fg);

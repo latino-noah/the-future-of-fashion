@@ -22,7 +22,7 @@ export default function Nav({ ready }) {
       onUpdate: (self) =>
         header.current.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > window.innerHeight * 0.6),
     });
-    // Kleur van de balk volgt de sectie eronder (data-nav="light" / "cobalt")
+    // Kleur van de balk volgt de sectie eronder (data-nav="light" / "green")
     const themed = gsap.utils.toArray('[data-nav]').map((section) =>
       ScrollTrigger.create({
         trigger: section,

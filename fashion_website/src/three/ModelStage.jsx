@@ -75,13 +75,13 @@ export default function ModelStage({ className = '' }) {
         <StudioEnvironment />
         <ambientLight intensity={0.12} />
         {/* Key: hard licht van linksboven voor schaduw in de plooien */}
-        <directionalLight position={[-4, 5, 3]} intensity={2.2} color="#f1f3f6" />
+        <directionalLight position={[-4, 5, 3]} intensity={2.2} color="#fbf6ec" />
         {/* Fill: zacht van rechts */}
-        <directionalLight position={[4, 1, 2]} intensity={0.35} color="#dfe6ee" />
+        <directionalLight position={[4, 1, 2]} intensity={0.35} color="#efe6d4" />
         {/* Rim: tekent het silhouet los van de achtergrond */}
-        <directionalLight position={[1, 3, -5]} intensity={1.4} color="#e6ebf1" />
+        <directionalLight position={[1, 3, -5]} intensity={1.4} color="#f3e8d0" />
         {/* Kobalt tegenlicht van onderen: de jurk pakt de kleur van de vloer op */}
-        <pointLight position={[2.5, -2.5, -2.5]} intensity={22} color="#5b6bff" />
+        <pointLight position={[2.5, -2.5, -2.5]} intensity={22} color="#c9a45c" />
         <Rig>
           <ModelErrorBoundary fallback={<PlaceholderModel />}>
             <Suspense fallback={null}>

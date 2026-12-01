@@ -14,11 +14,11 @@
 }
 /* Kleur volgt de sectie eronder (zie Nav.jsx) */
 .nav[data-theme='light']:not([data-menu='true']) {
-  --fg: var(--navy);
-  --muted: #56607f;
+  --fg: var(--forest);
+  --muted: #5a6658;
 }
-.nav[data-theme='cobalt'] {
-  --muted: rgba(244, 242, 238, 0.72);
+.nav[data-theme='green'] {
+  --muted: rgba(247, 243, 234, 0.72);
 }
 .nav.is-hidden {
   transform: translateY(-110%);
@@ -26,10 +26,10 @@
 
 .nav__logo {
   justify-self: start;
-  font-weight: 800;
-  font-size: 1.35rem;
-  font-variation-settings: 'wdth' 125;
-  letter-spacing: -0.04em;
+  font-family: var(--f-serif);
+  font-weight: 500;
+  font-size: 1.45rem;
+  letter-spacing: 0.16em;
 }
 
 .nav__center {
@@ -128,10 +128,10 @@
   flex-direction: column;
   justify-content: space-between;
   padding: calc(var(--header-h) + 4vh) var(--gutter) var(--gutter);
-  background: var(--cobalt);
-  color: var(--paper);
-  --muted: rgba(244, 242, 238, 0.55);
-  --line: rgba(244, 242, 238, 0.3);
+  background: var(--green);
+  color: var(--pearl);
+  --muted: rgba(247, 243, 234, 0.55);
+  --line: rgba(247, 243, 234, 0.3);
   visibility: hidden;
 }
 .menu__list {
@@ -142,9 +142,9 @@
   align-items: flex-start;
   gap: 1.25rem;
   font-size: clamp(3rem, 11vw, 10rem);
-  font-weight: 700;
-  font-variation-settings: 'wdth' 112;
-  letter-spacing: -0.05em;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 0.92;
   transition: padding 0.6s var(--ease-out), color 0.4s;
 }
@@ -182,7 +182,7 @@
 }
 .curtain__col {
   display: block;
-  background: var(--cobalt);
+  background: var(--green);
   transform: scaleY(0);
   margin-right: -1px;
 }
@@ -196,7 +196,7 @@
   display: block;
   font-size: clamp(2.5rem, 7vw, 6rem);
   line-height: 1.1;
-  color: var(--paper);
+  color: var(--pearl);
 }
 
 /* ---------- Magnetic ---------- */

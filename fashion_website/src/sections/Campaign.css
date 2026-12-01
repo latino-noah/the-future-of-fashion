@@ -18,9 +18,9 @@
   grid-column: 1 / -1;
   display: grid;
   font-size: clamp(4rem, 14.5vw, 17rem);
-  font-weight: 800;
-  font-variation-settings: 'wdth' 118;
-  letter-spacing: -0.065em;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 0.82;
 }
 .campaign__w2 {
@@ -88,7 +88,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(11, 15, 36, 0.8), transparent 50%);
+  background: linear-gradient(to top, rgba(11, 29, 21, 0.8), transparent 50%);
 }
 .chapter__img {
   position: absolute;
@@ -114,9 +114,9 @@
 }
 .chapter__title {
   font-size: clamp(2rem, 3.6vw, 4rem);
-  font-weight: 600;
-  font-variation-settings: 'wdth' 112;
-  letter-spacing: -0.05em;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 0.95;
 }
 .chapter__text p {
@@ -132,9 +132,9 @@
 }
 .chapter__end {
   font-size: clamp(3rem, 7vw, 8rem);
-  font-weight: 700;
-  font-variation-settings: 'wdth' 112;
-  letter-spacing: -0.06em;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 0.9;
 }
 
@@ -157,7 +157,7 @@
 .campaign__progress-bar {
   position: absolute;
   inset: 0;
-  background: var(--lilac);
+  background: var(--gold);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -183,7 +183,7 @@
 .reveal__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(11, 15, 36, 0.88) 0%, rgba(11, 15, 36, 0.1) 55%, rgba(11, 15, 36, 0.3) 100%);
+  background: linear-gradient(to top, rgba(11, 29, 21, 0.88) 0%, rgba(11, 29, 21, 0.1) 55%, rgba(11, 29, 21, 0.3) 100%);
 }
 .reveal__words {
   position: absolute;
@@ -194,16 +194,16 @@
   justify-content: center;
   gap: 24vw;
   font-size: clamp(3.5rem, 12vw, 15rem);
-  font-weight: 800;
-  font-variation-settings: 'wdth' 120;
-  letter-spacing: -0.06em;
+  font-family: var(--f-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
   line-height: 1;
   pointer-events: none;
-  color: var(--paper);
+  color: var(--pearl);
 }
 .reveal__word--r {
   font-weight: 400;
-  color: var(--lilac);
+  color: var(--gold);
 }
 .reveal__overlay {
   position: absolute;
@@ -219,8 +219,8 @@
 .reveal__quote {
   grid-column: 1 / span 7;
   font-size: clamp(1.75rem, 3.6vw, 4rem);
-  font-weight: 500;
-  letter-spacing: -0.045em;
+  font-weight: 300;
+  letter-spacing: -0.035em;
   line-height: 1.02;
 }
 .reveal__caption {

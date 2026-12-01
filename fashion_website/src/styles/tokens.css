@@ -1,36 +1,36 @@
 :root {
   /*
-   * Palet "Reykjanes, 02:00"
-   * Nachtblauw als basis, kobalt als signaalkleur, gletsjer en papier
-   * voor de lichte secties, lila voor de cursieve accenten.
+   * Palet "Maison": diep groen, champagnegoud, ivoor.
+   * Groen en goud zijn de signaalkleuren, ivoor en crème dragen de lichte secties.
    */
-  --navy: #0b0f24;
-  --navy-2: #131a3a;
-  --cobalt: #2a3bff;
-  --cobalt-deep: #1a25c4;
-  --glacier: #dbe4ea;
-  --paper: #f4f2ee;
-  --lilac: #b8a9ff;
-  --ice: #9fd3e6;
+  --forest: #0b1d15; /* bijna-zwart groen, basis van de donkere secties */
+  --forest-2: #112a1f;
+  --green: #006039; /* het klassieke "horloge-groen" */
+  --green-deep: #004a2c;
+  --ivory: #f4efe4;
+  --cream: #ebe3d2;
+  --pearl: #f7f3ea; /* tekst op donker */
+  --gold: #b8955a;
+  --gold-light: #d9c18e;
 
   /*
    * Semantische kleuren. Elke sectie kan deze overschrijven
-   * (zie .theme-light en .theme-cobalt in base.css).
+   * (zie .theme-light, .theme-paper en .theme-green in base.css).
    */
-  --bg: var(--navy);
-  --bg-2: var(--navy-2);
-  --fg: var(--paper);
-  --muted: #8f97b8;
-  --soft: #c8cde3;
-  --dim: #5b6386;
-  --line: rgba(244, 242, 238, 0.16);
-  --accent: var(--lilac);
+  --bg: var(--forest);
+  --bg-2: var(--forest-2);
+  --fg: var(--pearl);
+  --muted: #a3ad9f;
+  --soft: #d6d2c2;
+  --dim: #66735f;
+  --line: rgba(217, 193, 142, 0.22);
+  --accent: var(--gold);
 
   /* Typografie */
   --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --f-serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
 
-  --fs-label: 0.8125rem; /* 13px */
+  --fs-label: 0.6875rem; /* 11px, in kapitalen met ruime spatiëring */
   --fs-small: 0.875rem;
   --fs-body: clamp(1rem, 0.35vw + 0.9rem, 1.1875rem);
   --fs-lead: clamp(1.5rem, 2.6vw, 3rem);
@@ -39,12 +39,12 @@
 
   /* Ruimte & raster */
   --gutter: clamp(1rem, 2.2vw, 2.25rem);
-  --section: clamp(7rem, 16vw, 16rem);
+  --section: clamp(8rem, 18vw, 18rem);
   --cols: 12;
 
-  /* Beweging */
+  /* Beweging: iets trager = rustiger, duurder */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
 
-  --header-h: 4.5rem;
+  --header-h: 5rem;
 }
