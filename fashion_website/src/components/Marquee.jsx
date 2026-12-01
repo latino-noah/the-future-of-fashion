@@ -2,9 +2,10 @@ import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, reducedMotion } from '../lib/motion.js';
 
 /**
- * Doorlopende band die reageert op scrollsnelheid en -richting.
+ * Rustige doorlopende band. Draait langzaam mee met de scrollrichting
+ * en versnelt heel licht bij snel scrollen, zonder te kantelen.
  */
-export default function Marquee({ items, speed = 40 }) {
+export default function Marquee({ items, speed = 26 }) {
   const track = useRef(null);
 
   useEffect(() => {
@@ -13,7 +14,6 @@ export default function Marquee({ items, speed = 40 }) {
     let x = 0;
     let dir = -1;
     let boost = 0;
-    const skewTo = gsap.quickTo(el, 'skewX', { duration: 0.6, ease: 'power3.out' });
 
     const st = ScrollTrigger.create({
       trigger: el,
@@ -21,16 +21,14 @@ export default function Marquee({ items, speed = 40 }) {
       end: 'bottom top',
       onUpdate: (self) => {
         dir = self.direction === 1 ? -1 : 1;
-        const v = self.getVelocity();
-        boost = Math.min(Math.abs(v) / 120, 18);
-        skewTo(gsap.utils.clamp(-8, 8, v / -300));
+        boost = Math.min(Math.abs(self.getVelocity()) / 400, 3);
       },
     });
 
     const tick = (_, dt) => {
       const half = el.scrollWidth / 2;
-      x += dir * (speed + boost * 40) * (dt / 1000);
-      boost *= 0.92;
+      x += dir * speed * (1 + boost) * (dt / 1000);
+      boost *= 0.95;
       if (x <= -half) x += half;
       if (x > 0) x -= half;
       gsap.set(el, { x });
@@ -42,16 +40,12 @@ export default function Marquee({ items, speed = 40 }) {
     };
   }, [speed]);
 
-  const row = (
-    <>
-      {items.map((t, i) => (
-        <span className="marquee__item" key={i}>
-          <span className={i % 2 ? 'serif' : ''}>{t}</span>
-          <span className="marquee__sep" aria-hidden="true">Ø</span>
-        </span>
-      ))}
-    </>
-  );
+  const row = items.map((t, i) => (
+    <span className="marquee__item" key={i}>
+      <span className="marquee__text">{t}</span>
+      <span className="marquee__sep" aria-hidden="true" />
+    </span>
+  ));
 
   return (
     <div className="marquee" aria-hidden="true">

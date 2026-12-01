@@ -4,11 +4,29 @@
   overflow: hidden;
 }
 
-/* ---------- Marquee ---------- */
+/* ---------- Marquee: slanke band tussen gouden haarlijnen ---------- */
 .marquee {
-  padding: 1.75rem 0;
-  border-block: 1px solid var(--line);
+  position: relative;
+  padding: 1.35rem 0;
+  background: var(--forest);
+  border-block: 1px solid rgba(184, 149, 90, 0.45);
   overflow: hidden;
+}
+/* Dubbele haarlijn, zoals op een gegraveerde wijzerplaat */
+.marquee::before,
+.marquee::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(184, 149, 90, 0.2);
+}
+.marquee::before {
+  top: 5px;
+}
+.marquee::after {
+  bottom: 5px;
 }
 .marquee__track {
   display: flex;
@@ -18,77 +36,147 @@
 .marquee__item {
   display: inline-flex;
   align-items: center;
-  gap: 3vw;
-  padding-right: 3vw;
-  font-size: clamp(2.5rem, 6vw, 6.5rem);
-  font-family: var(--f-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1;
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
+  padding-right: clamp(1.75rem, 3.5vw, 3.5rem);
   white-space: nowrap;
 }
-.marquee__item .serif {
+.marquee__text {
+  font-family: var(--f-garamond);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: var(--gold-light);
+}
+/* Om de andere: kapitalen, ruim gespatieerd */
+.marquee__item:nth-child(even) .marquee__text {
+  font-style: normal;
   font-weight: 400;
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--pearl);
 }
-.marquee__item:nth-child(4n + 3) > span:first-child {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--fg);
-}
+/* Klein gouden ruitje als scheiding */
 .marquee__sep {
-  font-size: 0.4em;
-  color: var(--dim);
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  transform: rotate(45deg);
 }
 
 /* ---------- Statement ---------- */
 .finale__statement {
   position: relative;
-  padding: var(--section) var(--gutter) clamp(5rem, 10vw, 10rem);
+  overflow: hidden;
+  padding: clamp(8rem, 16vw, 15rem) var(--gutter);
+  text-align: center;
+  /* Groen vignet: rand donkerder, midden iets lichter */
+  background: radial-gradient(80% 70% at 50% 45%, #0a6b42 0%, var(--green) 45%, var(--green-deep) 100%);
 }
+.finale__backdrop {
+  position: absolute;
+  inset: -10% 0;
+  opacity: 0.16;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+.finale__backdrop video,
+.finale__backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.finale__inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+
+/* Monogram in een dubbele gouden ring */
+.finale__seal {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  outline: 1px solid rgba(184, 149, 90, 0.35);
+  outline-offset: 5px;
+  font-family: var(--f-garamond);
+  font-weight: 500;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--gold-light);
+}
+.finale__kicker {
+  color: var(--gold-light);
+}
+.finale__rule {
+  display: block;
+  width: min(14rem, 40vw);
+  height: 1px;
+  margin: clamp(2.25rem, 4vw, 3.5rem) 0;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+}
+
 .finale__text {
   display: grid;
-  font-size: clamp(3.5rem, 12.5vw, 15rem);
-  font-family: var(--f-serif);
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 0.86;
+  justify-items: center;
+  font-family: var(--f-garamond);
+  font-weight: 300;
+  font-size: clamp(3.25rem, 9.5vw, 11rem);
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  color: var(--pearl);
 }
 .finale__line {
   display: block;
-  will-change: transform;
+}
+.finale__line .split-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 .finale__line--2 {
-  padding-left: 16vw;
+  font-style: italic;
+  color: var(--gold-light);
 }
-.finale__line--2 .serif {
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
+/* Laatste woord in kapitalen: de "handtekening" onder het statement */
 .finale__line--3 {
-  justify-self: end;
+  margin-top: 0.35em;
+  font-family: var(--f-serif);
+  font-size: 0.32em;
+  font-weight: 400;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  /* compenseer de spatie na de laatste letter, zodat het optisch gecentreerd staat */
+  padding-left: 0.5em;
 }
 
-.finale__cta {
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
 .finale__cta .magnetic__inner {
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.75rem;
 }
 .finale__cta .label {
   color: var(--muted);
 }
 .finale__mail {
-  font-family: var(--f-serif);
+  font-family: var(--f-garamond);
   font-style: italic;
-  font-size: clamp(1.75rem, 3.5vw, 3.25rem);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
   line-height: 1;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0.25rem;
-  transition: border-color 0.4s;
+  color: var(--pearl);
+  border-bottom: 1px solid rgba(184, 149, 90, 0.5);
+  padding-bottom: 0.35rem;
+  transition: border-color 0.4s, color 0.4s;
 }
 .finale__cta:hover .finale__mail {
-  border-color: var(--fg);
+  color: var(--gold-light);
+  border-color: var(--gold-light);
 }
 
 /* ---------- Footer ---------- */
@@ -212,9 +300,6 @@
   }
   .footer__form {
     grid-column: 1 / -1;
-  }
-  .finale__line--2 {
-    padding-left: 8vw;
   }
   .footer__bar {
     flex-wrap: wrap;

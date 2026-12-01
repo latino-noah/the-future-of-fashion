@@ -176,7 +176,11 @@ export const socials = [
 ];
 
 export const finale = {
+  kicker: 'Maison NØX, Amsterdam',
   statement: ['Dressed for', 'what comes', 'after.'],
+  // Rustige achtergrondvideo achter het slotstatement
+  backdrop: { video: '/videos/weightless.mp4', poster: '/videos/weightless.jpg' },
+  marquee: ['Low Orbit', 'Synthetic Silence', 'Spring Summer 2027', 'Atelier NØX', 'Collection 07', 'Amsterdam'],
   contact: 'studio@nox-atelier.com',
 };
 

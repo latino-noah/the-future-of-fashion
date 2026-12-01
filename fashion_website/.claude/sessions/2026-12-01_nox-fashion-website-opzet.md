@@ -42,3 +42,8 @@
 - Gouden knop, gouden hotspots, warm 3D-licht; warme grading, collectiefoto's extra gedempt
 - Video's: ijsblauw portret vervangen door danseres in lege hal (`light-hall.mp4`, hfst. I); `dusk.mp4` nu hfst. III (staand frame)
 - Open: collectiefoto's (paarse/rode achtergrond) vervangen door eigen beelden in het palet
+
+## Update: slotstatement + marquee opnieuw ontworpen
+- Nieuwe font Cormorant Garamond (`--f-garamond`) voor statement, marquee, e-mail en zegel
+- Marquee: slanke donkere band met dubbele gouden haarlijn, afwisselend cursief Garamond / kapitalen, gouden ruitjes; geen skew meer, trager
+- Statement gecentreerd: Ø-zegel in gouden ring, kicker, gouden lijnen, "Dressed for / what comes / AFTER.", zijde-video als vage achtergrond (`finale.backdrop` in content.js)
