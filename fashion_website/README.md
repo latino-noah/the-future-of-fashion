@@ -21,6 +21,7 @@ src/
 ├── three/               # 3D-stage, los van de rest — zie three/README.md
 └── styles/              # tokens (kleuren, fonts) + base
 public/models/           # plek voor je .glb
+public/videos/           # campagnevideo's + posters
 ```
 
 ## Snel aanpassen
@@ -29,7 +30,10 @@ public/models/           # plek voor je .glb
 - **Beelden/teksten:** `src/data/content.js` (zet eigen beelden in `public/images/`)
 - **Kleuren/typografie:** `src/styles/tokens.css`
 
-Alle beelden krijgen een monochrome grading (`.media-grade` in `base.css`). Verwijder die klasse voor kleur.
+- **Video's:** `public/videos/` (bron: Mixkit, gratis licentie). Koppelen via `video` + `poster` in `content.js`.
+- **Kleurthema per sectie:** `theme-light`, `theme-paper` of `theme-cobalt` op de sectie, plus `data-nav` zodat de menubalk meekleurt.
+
+Beelden en video's krijgen een lichte, koele grading (`.media-grade` in `base.css`).
 
 ## Toegankelijkheid & performance
 

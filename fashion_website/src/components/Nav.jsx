@@ -22,7 +22,22 @@ export default function Nav({ ready }) {
       onUpdate: (self) =>
         header.current.classList.toggle('is-hidden', self.direction === 1 && self.scroll() > window.innerHeight * 0.6),
     });
-    return () => st.kill();
+    // Kleur van de balk volgt de sectie eronder (data-nav="light" / "cobalt")
+    const themed = gsap.utils.toArray('[data-nav]').map((section) =>
+      ScrollTrigger.create({
+        trigger: section,
+        start: 'top top+=40',
+        end: 'bottom top+=40',
+        onToggle: (self) => {
+          if (self.isActive) header.current.dataset.theme = section.dataset.nav;
+          else if (header.current.dataset.theme === section.dataset.nav) delete header.current.dataset.theme;
+        },
+      })
+    );
+    return () => {
+      st.kill();
+      themed.forEach((t) => t.kill());
+    };
   }, [ready]);
 
   // Overlay-menu timeline
@@ -68,21 +83,18 @@ export default function Nav({ ready }) {
 
   return (
     <>
-      <header ref={header} className="nav" style={{ opacity: 0 }}>
-        <a href="#top" className="nav__logo" onClick={(e) => go(e, '#top', brand.collectionName)} aria-label="NØX — back to top">
+      <header ref={header} className="nav" data-menu={open} style={{ opacity: 0 }}>
+        <a href="#top" className="nav__logo" onClick={(e) => go(e, '#top', brand.collectionName)} aria-label="NØX, back to top">
           {brand.name}
         </a>
         <p className="nav__center label">
-          <span>{brand.collection}</span>
-          <span className="nav__dash" />
-          <span>{brand.collectionName}</span>
+          {brand.collectionName}, {brand.season}
         </p>
         <nav className="nav__links" aria-label="Primary">
           <ul>
-            {nav.map((item, i) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="nav__link label" onClick={(e) => go(e, item.href, item.label)}>
-                  <span className="nav__num">0{i + 1}</span>
                   <span className="nav__roll" data-text={item.label}>
                     {item.label}
                   </span>
@@ -110,10 +122,9 @@ export default function Nav({ ready }) {
       <div ref={overlay} id="menu" className="menu" aria-hidden={!open} inert={open ? undefined : ''}>
         <nav aria-label="Menu">
           <ul className="menu__list">
-            {nav.map((item, i) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="menu__link" onClick={(e) => go(e, item.href, item.label)}>
-                  <span className="menu__num label">0{i + 1}</span>
                   <span className="split-mask">
                     <span className="split-inner">{item.label}</span>
                   </span>
@@ -124,7 +135,7 @@ export default function Nav({ ready }) {
         </nav>
         <div className="menu__foot">
           <p className="label">
-            {brand.atelier} — {brand.city}
+            {brand.atelier}, {brand.city}
           </p>
           <ul className="menu__socials">
             {socials.map((s) => (

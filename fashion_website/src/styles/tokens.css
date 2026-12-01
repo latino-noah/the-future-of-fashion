@@ -1,22 +1,37 @@
 :root {
-  /* Kleuren — bewust zonder warme accenten */
-  --c-black: #080808;
-  --c-charcoal: #151515;
-  --c-graphite: #222222;
-  --c-grey: #a1a1a1;
-  --c-white: #f1f0ec;
-  --c-silver: #c9ccd1;
-  --c-silver-dim: #6b6f75;
-  --c-line: rgba(241, 240, 236, 0.14);
-  --c-line-dark: rgba(8, 8, 8, 0.14);
+  /*
+   * Palet "Reykjanes, 02:00"
+   * Nachtblauw als basis, kobalt als signaalkleur, gletsjer en papier
+   * voor de lichte secties, lila voor de cursieve accenten.
+   */
+  --navy: #0b0f24;
+  --navy-2: #131a3a;
+  --cobalt: #2a3bff;
+  --cobalt-deep: #1a25c4;
+  --glacier: #dbe4ea;
+  --paper: #f4f2ee;
+  --lilac: #b8a9ff;
+  --ice: #9fd3e6;
+
+  /*
+   * Semantische kleuren. Elke sectie kan deze overschrijven
+   * (zie .theme-light en .theme-cobalt in base.css).
+   */
+  --bg: var(--navy);
+  --bg-2: var(--navy-2);
+  --fg: var(--paper);
+  --muted: #8f97b8;
+  --soft: #c8cde3;
+  --dim: #5b6386;
+  --line: rgba(244, 242, 238, 0.16);
+  --accent: var(--lilac);
 
   /* Typografie */
   --f-display: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
-  --f-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --f-serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
 
-  --fs-label: 0.6875rem; /* 11px */
-  --fs-small: 0.8125rem;
+  --fs-label: 0.8125rem; /* 13px */
+  --fs-small: 0.875rem;
   --fs-body: clamp(1rem, 0.35vw + 0.9rem, 1.1875rem);
   --fs-lead: clamp(1.5rem, 2.6vw, 3rem);
   --fs-xl: clamp(3.5rem, 9vw, 10rem);

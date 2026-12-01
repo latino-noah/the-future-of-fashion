@@ -99,11 +99,6 @@ export default function Hero({ ready }) {
     <section ref={root} id="top" className="hero" aria-labelledby="hero-title">
       {/* Achtergrond: raster + spotlicht achter het model */}
       <div className="hero__bg" aria-hidden="true">
-        <div className="hero__grid">
-          {Array.from({ length: 6 }, (_, i) => (
-            <span key={i} />
-          ))}
-        </div>
         <div ref={light} className="hero__light" />
         <div className="hero__floor" />
       </div>
@@ -142,7 +137,7 @@ export default function Hero({ ready }) {
             <span className="hotspot__line" aria-hidden="true" />
             <span className="hotspot__label">
               <span className="label hotspot__title">
-                {h.id} — {h.title}
+                {h.title}
               </span>
               <span className="hotspot__text">{h.text}</span>
             </span>
@@ -179,10 +174,10 @@ export default function Hero({ ready }) {
         <div className="hero__col hero__col--tr">
           <span className="hero__rule" />
           <p className="label hero__reveal">
-            {brand.collection} — <strong>{brand.collectionName}</strong>
+            {brand.collection}, <strong>{brand.collectionName}</strong>
           </p>
           <p className="label hero__reveal">
-            <span className="hero__muted">Season</span> {brand.season}
+            <span className="hero__muted">Spring/Summer</span> 2027
           </p>
         </div>
 
@@ -195,14 +190,12 @@ export default function Hero({ ready }) {
           ))}
         </ul>
 
-        <div className="hero__scroll hero__reveal" aria-hidden="true">
-          <span className="label hero__muted">{isTouch() ? 'Touch to explore' : 'Drag to rotate'}</span>
-          <span className="hero__scroll-line" />
-          <span className="label">Scroll</span>
-        </div>
+        <p className="hero__scroll hero__reveal label" aria-hidden="true">
+          {isTouch() ? 'Swipe to turn the dress' : 'Drag to turn the dress'}
+        </p>
 
         {!MODEL_CONFIG.url && (
-          <span className="hero__placeholder-tag label">[ 3D placeholder — src/three/config.js ]</span>
+          <span className="hero__placeholder-tag label">3D placeholder: src/three/config.js</span>
         )}
       </div>
     </section>

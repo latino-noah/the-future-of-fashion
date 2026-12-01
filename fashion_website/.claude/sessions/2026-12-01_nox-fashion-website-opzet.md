@@ -27,3 +27,11 @@
 - Nieuwe Unsplash-foto's (avondjurken/studio) in collectie, campagne en atelier
 - Loader korter (min. 900 ms) en laadt de GLB vooraf
 - Open: trust-items en "edition of 200" zijn placeholders → controleren met echte gegevens
+
+## Update: kleur, minder "AI-look", video's
+- Palet "Reykjanes, 02:00": nachtblauw, kobalt `#2a3bff`, gletsjer, papier, lila (`tokens.css`); semantische vars `--bg/--fg/--muted/--accent`
+- Sectiethema's: Manifesto = gletsjer (licht), Collection = papier, Campaign = nacht, Finale + loader + menu = kobalt
+- Nav zonder blend-mode; kleur via `data-nav` op secties
+- Weg: grain, glitch-loader + teller, (01)-nummering, mono-labels (JetBrains Mono), em-dashes in UI, live klok, ping-hotspots, SVG-hoverdistortie, outline-cijfers
+- Serif: Bodoni Moda i.p.v. Instrument Serif
+- Video's (Mixkit) in `public/videos/`: 3 hoofdstukken, reveal, inline in manifesto; spelen alleen in beeld, poster bij reduced-motion

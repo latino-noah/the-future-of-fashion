@@ -1,5 +1,6 @@
 /**
  * Alle teksten en beelden op één plek.
+ * Video's staan in /public/videos/ (bron: Mixkit, gratis licentie).
  * Afbeeldingen vervangen: zet je eigen bestanden in /public/images/
  * en verander de `src` hieronder naar bijv. '/images/look-01.jpg'.
  * De helper `img()` is alleen voor de tijdelijke Unsplash-placeholders.
@@ -12,7 +13,6 @@ export const brand = {
   name: 'NØX',
   atelier: 'Atelier NØX',
   city: 'Amsterdam',
-  coords: '52.3676° N — 4.9041° E',
   collection: 'Collection 07',
   collectionName: 'Low Orbit',
   season: 'SS27',
@@ -37,7 +37,7 @@ export const hero = {
   activeHeadline: 0,
 
   subheadline:
-    'The Null Dress — an off-shoulder maxi in liquid silk satin. Hand-finished in Amsterdam and numbered 001 to 200.',
+    'The Null Dress: an off-shoulder maxi in liquid silk satin. Hand-finished in Amsterdam and numbered 001 to 200.',
 
   cta: {
     primary: { label: 'Reserve your number', href: '#contact' },
@@ -51,19 +51,23 @@ export const hero = {
   hotspots: [
     { id: '01', title: 'Neckline', text: 'Off-shoulder, hand-rolled edge', x: 52, y: 21 },
     { id: '02', title: 'Fabric', text: 'Liquid silk satin, 22 momme', x: 51.5, y: 46 },
-    { id: '03', title: 'Hem', text: 'Bias cut — 4.2 m of fabric', x: 52.5, y: 79 },
+    { id: '03', title: 'Hem', text: 'Bias cut, 4.2 m of fabric', x: 52.5, y: 79 },
   ],
 
   modelDescription: 'Interactive 3D model of the Null Dress, a white off-shoulder maxi dress in silk satin.',
 };
 
 export const manifesto = {
-  index: '(01)',
   label: 'The Atelier',
   // `{img}` wordt vervangen door een inline beeld, *woorden* worden serif-cursief
   text:
     'We make clothes for the hour after midnight {img} when the city cools to silver and a body in motion becomes *architecture.* Every seam is a decision. Every silence is *deliberate.*',
-  inlineImage: { src: img('1581182800629-7d90925ad072', 600), alt: 'Close-up portrait with wet, slicked hair' },
+  // Klein videofragment midden in de zin: een schaar die door stof gaat
+  inlineImage: {
+    video: '/videos/atelier-cut.mp4',
+    poster: '/videos/atelier-cut.jpg',
+    alt: 'Tailoring shears cutting through blue wool',
+  },
   body:
     'Founded in 2019 between a tailoring bench and a materials lab, NØX works in editions of no more than two hundred. Nothing is restocked. Nothing goes on sale. When a piece is gone, it becomes a memory of the season it belonged to.',
   stats: [
@@ -119,7 +123,6 @@ export const looks = [
 ];
 
 export const campaign = {
-  index: '(03)',
   title: ['Synthetic', 'Silence'],
   intro:
     'Shot over four nights on the Reykjanes peninsula, where the ground is still forming and the light never fully commits.',
@@ -128,28 +131,32 @@ export const campaign = {
       id: 'I',
       title: 'Cold Light',
       text: 'Silhouettes reduced until only intention remains.',
-      src: img('1581044777550-4cfa60707c03', 2000),
-      alt: 'Model in voluminous sleeves and sunglasses in an open field',
+      video: '/videos/cold-light.mp4',
+      poster: '/videos/cold-light.jpg',
+      alt: 'Model in a sheer black dress on an empty plain at dusk',
     },
     {
       id: 'II',
       title: 'Weightless',
       text: 'Fabric that moves a half-second after the body does.',
-      src: img('1539008835657-9e8e9680c956', 2000),
-      alt: 'Model in a flowing wrap dress caught by the wind',
+      video: '/videos/weightless.mp4',
+      poster: '/videos/weightless.jpg',
+      alt: 'Grey silk satin rippling slowly',
     },
     {
       id: 'III',
       title: 'Afterimage',
       text: 'What stays on the retina once the figure has left.',
-      src: img('1595777457583-95e059d581b8', 2000),
-      alt: 'Model mid-turn in a long flowing gown',
+      video: '/videos/afterimage.mp4',
+      poster: '/videos/afterimage.jpg',
+      alt: 'Model in white lace behind a curtain of ice-blue sequins',
     },
   ],
   reveal: {
-    src: img('1531123897727-8f129e1688ce', 2400),
-    alt: 'Portrait of a model in a white collar',
-    caption: 'Chapter IV — The Return',
+    video: '/videos/return.mp4',
+    poster: '/videos/return.jpg',
+    alt: 'Pearls falling onto white silk',
+    caption: 'Chapter IV, The Return',
     quote: 'Nothing here was designed to be noticed. Everything was designed to be remembered.',
   },
 };
@@ -174,4 +181,4 @@ export const finale = {
 };
 
 /** Beelden die de loader vooraf ophaalt (eerste schermen). */
-export const preloadImages = [manifesto.inlineImage.src, looks[0].src, looks[1].src];
+export const preloadImages = [manifesto.inlineImage.poster, looks[0].src, looks[1].src];

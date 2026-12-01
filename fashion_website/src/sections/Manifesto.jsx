@@ -9,7 +9,7 @@ import './Manifesto.css';
 export default function Manifesto() {
   const root = useRef(null);
   const [before, after] = manifesto.text.split('{img}');
-  const plain = manifesto.text.replace('{img}', '—').replace(/\*/g, '');
+  const plain = manifesto.text.replace('{img}', ',').replace(/\*/g, '');
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -77,12 +77,6 @@ export default function Manifesto() {
         scrollTrigger: { trigger: '.manifesto__stats', start: 'top 88%' },
       });
 
-      // Verticaal label drijft tegen de scroll in
-      gsap.to('.manifesto__vertical', {
-        yPercent: -60,
-        ease: 'none',
-        scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
     }, root);
     return () => ctx.revert();
   }, []);
@@ -95,13 +89,8 @@ export default function Manifesto() {
     ));
 
   return (
-    <section ref={root} id="atelier" className="manifesto" aria-labelledby="manifesto-title">
-      <span className="manifesto__vertical label" aria-hidden="true">
-        Atelier NØX — Est. 2019 — Amsterdam
-      </span>
-
+    <section ref={root} id="atelier" className="manifesto theme-light" data-nav="light" aria-labelledby="manifesto-title">
       <header className="manifesto__head">
-        <span className="label">{manifesto.index}</span>
         <h2 id="manifesto-title" className="label">
           {manifesto.label}
         </h2>
@@ -113,7 +102,7 @@ export default function Manifesto() {
         <span aria-hidden="true">
           {words(before)}
           <span className="manifesto__inline">
-            <Media src={manifesto.inlineImage.src} alt="" />
+            <Media video={manifesto.inlineImage.video} poster={manifesto.inlineImage.poster} alt="" />
           </span>{' '}
           {words(after, 100)}
         </span>
@@ -121,9 +110,7 @@ export default function Manifesto() {
 
       <div className="manifesto__foot">
         <p className="manifesto__note label">
-          Notes on
-          <br />
-          method
+          How we work
         </p>
         <p className="manifesto__body">
           {manifesto.body.split(' ').map((w, i) => (

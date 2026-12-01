@@ -34,14 +34,6 @@ export default function App() {
         Skip to content
       </a>
 
-      {/* Gedeeld SVG-filter voor hover-distortie op beelden */}
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
-        <filter id="distort" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.002 0.03" numOctaves="1" seed="3" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-
       {!loaded && <Loader onReveal={onReveal} onDone={onDone} />}
       <Curtain />
       <Nav ready={ready} />
@@ -53,8 +45,6 @@ export default function App() {
         <Campaign />
       </main>
       <Finale />
-
-      <div className="grain" aria-hidden="true" />
     </>
   );
 }

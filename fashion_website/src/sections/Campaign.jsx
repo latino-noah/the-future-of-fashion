@@ -43,7 +43,6 @@ export default function Campaign() {
 
           gsap.utils.toArray('.chapter').forEach((ch) => {
             const img = ch.querySelector('.chapter__img');
-            const num = ch.querySelector('.chapter__num');
             const txt = ch.querySelectorAll('.chapter__text > *');
 
             gsap.fromTo(img, { xPercent: -8 }, {
@@ -55,11 +54,6 @@ export default function Campaign() {
               clipPath: 'inset(0% 0% 0% 0%)',
               ease: 'none',
               scrollTrigger: { trigger: ch, containerAnimation: scroller, start: 'left right', end: 'center center', scrub: true },
-            });
-            gsap.fromTo(num, { xPercent: 60 }, {
-              xPercent: -60,
-              ease: 'none',
-              scrollTrigger: { trigger: ch, containerAnimation: scroller, start: 'left right', end: 'right left', scrub: true },
             });
             gsap.from(txt, {
               y: 30,
@@ -128,7 +122,7 @@ export default function Campaign() {
     <section ref={root} id="campaign" className="campaign" aria-labelledby="campaign-title">
       {/* ---------- Intro ---------- */}
       <header className="campaign__intro">
-        <span className="label campaign__index">{campaign.index} — Campaign SS27</span>
+        <span className="label campaign__index">Campaign, SS27</span>
         <h2 id="campaign-title" className="campaign__title">
           <SplitText text={w1} by="char" className="campaign__w1" />
           <SplitText text={`*${w2}*`} by="char" className="campaign__w2" />
@@ -142,11 +136,8 @@ export default function Campaign() {
           {campaign.chapters.map((ch, i) => (
             <article key={ch.id} className={`chapter chapter--${i + 1}`} aria-label={`Chapter ${ch.id}: ${ch.title}`}>
               <div className="chapter__frame">
-                <Media className="chapter__img" src={ch.src} alt={ch.alt} />
+                <Media className="chapter__img" src={ch.src} video={ch.video} poster={ch.poster} alt={ch.alt} />
               </div>
-              <span className="chapter__num" aria-hidden="true">
-                {ch.id}
-              </span>
               <div className="chapter__text">
                 <span className="label">Chapter {ch.id}</span>
                 <h3 className="chapter__title">{ch.title}</h3>
@@ -163,18 +154,24 @@ export default function Campaign() {
           </div>
         </div>
         <div className="campaign__progress" aria-hidden="true">
-          <span className="label">Reykjanes, IS</span>
+          <span className="label">Reykjanes</span>
           <span className="campaign__progress-track">
             <span className="campaign__progress-bar" />
           </span>
-          <span className="label">64.0° N</span>
+          <span className="label">Iceland</span>
         </div>
       </div>
 
       {/* ---------- Masker-onthulling ---------- */}
       <div className="reveal">
         <div className="reveal__frame">
-          <Media className="reveal__img" src={campaign.reveal.src} alt={campaign.reveal.alt} />
+          <Media
+            className="reveal__img"
+            src={campaign.reveal.src}
+            video={campaign.reveal.video}
+            poster={campaign.reveal.poster}
+            alt={campaign.reveal.alt}
+          />
           <div className="reveal__shade" />
         </div>
         <p className="reveal__words" aria-hidden="true">

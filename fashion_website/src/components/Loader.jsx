@@ -6,7 +6,6 @@ import { MODEL_CONFIG } from '../three/config.js';
 import './Loader.css';
 
 const MIN_DURATION = 900; // ms — kort: binnen ~3 s moet de hero in beeld zijn
-const pad = (n) => String(Math.round(n)).padStart(3, '0');
 
 /**
  * Cinematische loader met echte voortgang (fonts, eerste beelden, 3D-chunk).
@@ -14,7 +13,6 @@ const pad = (n) => String(Math.round(n)).padStart(3, '0');
  */
 export default function Loader({ onReveal, onDone }) {
   const root = useRef(null);
-  const count = useRef(null);
   const bar = useRef(null);
   const cb = useRef({ onReveal, onDone });
   cb.current = { onReveal, onDone };
@@ -33,7 +31,6 @@ export default function Loader({ onReveal, onDone }) {
     let alive = true;
 
     const render = () => {
-      count.current.textContent = pad(shown.v);
       bar.current.style.transform = `scaleX(${shown.v / 100})`;
     };
     const tweenTo = (target, duration = 0.8) =>
@@ -59,11 +56,8 @@ export default function Loader({ onReveal, onDone }) {
 
     function exit() {
       const tl = gsap.timeline({ onComplete: () => cb.current.onDone?.() });
-      tl.to('.loader__logo', { skewX: 12, x: 6, duration: 0.06, ease: 'none' })
-        .to('.loader__logo', { skewX: -6, x: -4, duration: 0.06, ease: 'none' })
-        .to('.loader__logo', { skewX: 0, x: 0, duration: 0.06, ease: 'none' })
-        .to('.loader__logo .split-inner', { yPercent: -110, duration: 0.8, stagger: 0.05, ease: 'expo.in' })
-        .to('.loader__meta > *, .loader__foot > *', { opacity: 0, duration: 0.4 }, '<')
+      tl.to('.loader__logo .split-inner', { yPercent: -110, duration: 0.8, stagger: 0.05, ease: 'expo.in' })
+        .to('.loader__meta > *', { opacity: 0, duration: 0.4 }, '<')
         .to('.loader__track', { scaleX: 0, transformOrigin: 'right center', duration: 0.7, ease: 'expo.in' }, '<')
         .call(() => cb.current.onReveal?.())
         .to(root.current, { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut' }, '-=0.05');
@@ -79,12 +73,12 @@ export default function Loader({ onReveal, onDone }) {
       <div className="loader__meta label">
         <span>{brand.atelier}</span>
         <span>
-          {brand.collection} — {brand.collectionName}
+          {brand.collection}, {brand.collectionName}
         </span>
         <span>{brand.season}</span>
       </div>
 
-      <div className="loader__logo" data-text={brand.name} aria-hidden="true">
+      <div className="loader__logo" aria-hidden="true">
         {[...brand.name].map((c, i) => (
           <span className="split-mask" key={i}>
             <span className="split-inner">{c}</span>
@@ -92,10 +86,6 @@ export default function Loader({ onReveal, onDone }) {
         ))}
       </div>
 
-      <div className="loader__foot">
-        <span className="label loader__note">Calibrating light</span>
-        <span ref={count} className="loader__count">000</span>
-      </div>
       <div className="loader__track">
         <span ref={bar} className="loader__bar" />
       </div>

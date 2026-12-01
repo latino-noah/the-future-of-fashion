@@ -6,21 +6,9 @@ import Magnetic from '../components/Magnetic.jsx';
 import Marquee from '../components/Marquee.jsx';
 import './Finale.css';
 
-function useAmsterdamTime() {
-  const fmt = () =>
-    new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Amsterdam' }).format(new Date());
-  const [time, setTime] = useState(fmt);
-  useEffect(() => {
-    const id = setInterval(() => setTime(fmt()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return time;
-}
-
 /** Slotstatement + footer. */
 export default function Finale() {
   const root = useRef(null);
-  const time = useAmsterdamTime();
   const [sent, setSent] = useState(false);
 
   useEffect(() => {
@@ -66,11 +54,10 @@ export default function Finale() {
   };
 
   return (
-    <footer ref={root} id="contact" className="finale">
+    <footer ref={root} id="contact" className="finale theme-cobalt" data-nav="cobalt">
       <Marquee items={['Low Orbit', 'Synthetic Silence', 'SS27', 'Atelier NØX', 'Collection 07', 'Amsterdam']} />
 
       <div className="finale__statement">
-        <span className="label finale__index">(04) — Statement</span>
         <p className="finale__text">
           {finale.statement.map((line, i) => (
             <span className={`finale__line finale__line--${i + 1}`} key={line}>
@@ -88,7 +75,7 @@ export default function Finale() {
 
       <div className="footer__grid">
         <nav className="footer__col" aria-label="Footer">
-          <h2 className="label footer__h">Index</h2>
+          <h2 className="label footer__h">Explore</h2>
           <ul>
             {nav.map((n) => (
               <li key={n.href}>
@@ -123,10 +110,6 @@ export default function Finale() {
             <br />
             <span className="footer__muted">By appointment only</span>
           </p>
-          <p className="label footer__time">
-            <span className="footer__pulse" aria-hidden="true" />
-            AMS <time>{time}</time>
-          </p>
         </div>
 
         <form
@@ -136,7 +119,7 @@ export default function Finale() {
             setSent(true);
           }}
         >
-          <h2 className="label footer__h">Transmission</h2>
+          <h2 className="label footer__h">Newsletter</h2>
           <p className="footer__text footer__muted">One letter per season. Nothing more.</p>
           {sent ? (
             <p className="footer__thanks" role="status">
@@ -168,7 +151,7 @@ export default function Finale() {
         <span>© 2027 {brand.atelier}</span>
         <span className="footer__muted">Made in the hour after midnight</span>
         <Magnetic className="footer__top" onClick={() => transitionTo('#top', brand.collectionName)} strength={0.4}>
-          Back to top ↑
+          Back to top
         </Magnetic>
       </div>
     </footer>

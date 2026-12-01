@@ -1,6 +1,6 @@
 .campaign {
   position: relative;
-  background: var(--c-black);
+  background: var(--bg);
 }
 
 /* ---------- Intro ---------- */
@@ -12,7 +12,7 @@
 }
 .campaign__index {
   grid-column: 1 / -1;
-  color: var(--c-grey);
+  color: var(--muted);
 }
 .campaign__title {
   grid-column: 1 / -1;
@@ -38,7 +38,7 @@
   max-width: 24rem;
   font-size: var(--fs-small);
   line-height: 1.6;
-  color: var(--c-grey);
+  color: var(--muted);
 }
 
 /* ---------- Horizontale strook ---------- */
@@ -46,7 +46,7 @@
   position: relative;
   height: 100vh;
   overflow: hidden;
-  background: var(--c-charcoal);
+  background: var(--bg-2);
 }
 .campaign__track {
   display: flex;
@@ -70,24 +70,25 @@
   align-self: flex-end;
   margin-bottom: 9vh;
 }
+/* Staand formaat: de video bij dit hoofdstuk is verticaal opgenomen */
 .chapter--3 {
-  width: 54vw;
-  height: 66vh;
+  width: 34vw;
+  height: 78vh;
   align-self: flex-start;
-  margin-top: 9vh;
+  margin-top: 6vh;
 }
 
 .chapter__frame {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--c-black);
+  background: var(--bg);
 }
 .chapter__frame::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 8, 8, 0.75), transparent 45%);
+  background: linear-gradient(to top, rgba(11, 15, 36, 0.8), transparent 50%);
 }
 .chapter__img {
   position: absolute;
@@ -97,21 +98,6 @@
   max-width: none;
   height: 100%;
   object-fit: cover;
-}
-
-.chapter__num {
-  position: absolute;
-  top: -6vh;
-  right: -6vw;
-  z-index: 2;
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-size: clamp(10rem, 34vh, 22rem);
-  line-height: 0.8;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(241, 240, 236, 0.75);
-  mix-blend-mode: difference;
-  pointer-events: none;
 }
 
 .chapter__text {
@@ -124,7 +110,7 @@
   max-width: 24rem;
 }
 .chapter__text .label {
-  color: var(--c-grey);
+  color: var(--muted);
 }
 .chapter__title {
   font-size: clamp(2rem, 3.6vw, 4rem);
@@ -135,7 +121,7 @@
 }
 .chapter__text p {
   font-size: var(--fs-small);
-  color: var(--c-silver);
+  color: var(--soft);
 }
 
 .chapter-end {
@@ -160,18 +146,18 @@
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  color: var(--c-grey);
+  color: var(--muted);
 }
 .campaign__progress-track {
   position: relative;
   flex: 1;
-  height: 1px;
-  background: var(--c-line);
+  height: 2px;
+  background: var(--line);
 }
 .campaign__progress-bar {
   position: absolute;
   inset: 0;
-  background: var(--c-white);
+  background: var(--lilac);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -181,7 +167,7 @@
   position: relative;
   height: 100vh;
   overflow: hidden;
-  background: var(--c-black);
+  background: var(--bg);
 }
 .reveal__frame {
   position: absolute;
@@ -197,7 +183,7 @@
 .reveal__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 8, 8, 0.85) 0%, rgba(8, 8, 8, 0.15) 50%, rgba(8, 8, 8, 0.35) 100%);
+  background: linear-gradient(to top, rgba(11, 15, 36, 0.88) 0%, rgba(11, 15, 36, 0.1) 55%, rgba(11, 15, 36, 0.3) 100%);
 }
 .reveal__words {
   position: absolute;
@@ -213,10 +199,11 @@
   letter-spacing: -0.06em;
   line-height: 1;
   pointer-events: none;
-  mix-blend-mode: difference;
+  color: var(--paper);
 }
 .reveal__word--r {
   font-weight: 400;
+  color: var(--lilac);
 }
 .reveal__overlay {
   position: absolute;
@@ -239,7 +226,7 @@
 .reveal__caption {
   grid-column: 10 / -1;
   justify-self: end;
-  color: var(--c-silver);
+  color: var(--soft);
 }
 
 /* ---------- Mobiel ---------- */
@@ -274,11 +261,6 @@
   .chapter__img {
     left: 0;
     width: 100%;
-  }
-  .chapter__num {
-    top: -2rem;
-    right: 0;
-    font-size: 9rem;
   }
   .chapter-end {
     width: 100%;

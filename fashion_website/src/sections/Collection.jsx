@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { gsap, isTouch, reducedMotion } from '../lib/motion.js';
+import { gsap, reducedMotion } from '../lib/motion.js';
 import { brand, looks } from '../data/content.js';
 import SplitText from '../components/SplitText.jsx';
 import Media from '../components/Media.jsx';
@@ -62,43 +62,22 @@ export default function Collection() {
       });
     }, root);
 
-    // Hover-distortie via gedeeld SVG-filter (#distort in App.jsx)
-    const cleanups = [];
-    if (!isTouch() && !reducedMotion()) {
-      const disp = document.querySelector('#distort feDisplacementMap');
-      const turb = document.querySelector('#distort feTurbulence');
-      root.current.querySelectorAll('.look__zoom').forEach((el) => {
-        const enter = () => {
-          el.style.filter = 'url(#distort)';
-          gsap.killTweensOf([disp, turb]);
-          gsap.fromTo(disp, { attr: { scale: 0 } }, { attr: { scale: 38 }, duration: 0.35, ease: 'power2.out', yoyo: true, repeat: 1, onComplete: () => (el.style.filter = '') });
-          gsap.fromTo(turb, { attr: { baseFrequency: '0.002 0.03' } }, { attr: { baseFrequency: '0.006 0.01' }, duration: 0.7, ease: 'power2.out' });
-        };
-        el.addEventListener('pointerenter', enter);
-        cleanups.push(() => el.removeEventListener('pointerenter', enter));
-      });
-    }
-
-    return () => {
-      ctx.revert();
-      cleanups.forEach((fn) => fn());
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={root} id="collection" className="collection" aria-labelledby="collection-title">
+    <section ref={root} id="collection" className="collection theme-paper" data-nav="light" aria-labelledby="collection-title">
       <header className="collection__head">
-        <span className="label collection__index">(02)</span>
         <SplitText as="h2" id="collection-title" className="collection__title" text="The *Collection*" />
         <div className="collection__aside">
           <p className="label">
-            {brand.collection} — {brand.collectionName}
+            {brand.collection}, {brand.collectionName}
           </p>
           <p className="collection__lede">
             Twelve looks built around a single question: how does a garment behave when nothing pulls it down?
           </p>
           <p className="label collection__count">
-            <span>06</span> / 12 looks shown
+            Showing 6 of 12 looks
           </p>
         </div>
       </header>
@@ -113,9 +92,6 @@ export default function Collection() {
                     <Media className="look__img" src={look.src} alt={look.alt} />
                   </div>
                 </div>
-                <span className="look__num" aria-hidden="true">
-                  {look.id}
-                </span>
               </div>
               <figcaption className="look__cap">
                 <span className="label look__id">Look {look.id}</span>

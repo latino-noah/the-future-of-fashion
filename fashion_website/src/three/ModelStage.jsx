@@ -80,7 +80,8 @@ export default function ModelStage({ className = '' }) {
         <directionalLight position={[4, 1, 2]} intensity={0.35} color="#dfe6ee" />
         {/* Rim: tekent het silhouet los van de achtergrond */}
         <directionalLight position={[1, 3, -5]} intensity={1.4} color="#e6ebf1" />
-        <pointLight position={[3, -2, -3]} intensity={18} color="#dfe6ee" />
+        {/* Kobalt tegenlicht van onderen: de jurk pakt de kleur van de vloer op */}
+        <pointLight position={[2.5, -2.5, -2.5]} intensity={22} color="#5b6bff" />
         <Rig>
           <ModelErrorBoundary fallback={<PlaceholderModel />}>
             <Suspense fallback={null}>
