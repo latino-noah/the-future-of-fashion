@@ -26,7 +26,6 @@
 .manifesto__text {
   font-size: clamp(2rem, 4.6vw, 5.5rem);
   font-weight: 300;
-  font-variation-settings: 'wdth' 100;
   letter-spacing: -0.035em;
   line-height: 1.06;
   text-indent: 25%;
